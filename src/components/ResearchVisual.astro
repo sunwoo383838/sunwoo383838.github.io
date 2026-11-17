@@ -1,0 +1,149 @@
+---
+// 연구 카드 오른쪽의 장식 그림. research 글의 `visual` 값으로 고릅니다.
+interface Props {
+  kind: "groups" | "dag" | "bars" | "forecast" | "merge" | "rings";
+}
+const { kind } = Astro.props;
+---
+
+<svg viewBox="0 0 360 220" class="rv" aria-hidden="true">
+  {
+    kind === "groups" && (
+      <>
+        <rect x="10" y="40" width="130" height="140" rx="20" fill="#fff" stroke="#A9BBDD" stroke-dasharray="5 5" />
+        <rect x="220" y="40" width="130" height="140" rx="20" fill="#fff" stroke="#A9BBDD" stroke-dasharray="5 5" />
+        <g fill="#C9D6F2">
+          <circle cx="45" cy="80" r="10" />
+          <circle cx="100" cy="76" r="10" />
+          <circle cx="62" cy="140" r="10" />
+          <circle cx="260" cy="80" r="10" />
+          <circle cx="318" cy="76" r="10" />
+          <circle cx="300" cy="140" r="10" />
+        </g>
+        <path d="M62 140 L130 110 M230 110 L300 140 M100 76 L130 110" stroke="#A9BBDD" stroke-width="1.4" />
+        <rect x="128" y="96" width="24" height="28" rx="7" class="a-fill" />
+        <rect x="208" y="96" width="24" height="28" rx="7" class="a-fill" />
+        <path d="M152 110 H208" class="a-stroke" stroke-width="2" stroke-dasharray="6 6" />
+        <text x="75" y="205" text-anchor="middle" class="lbl">group A</text>
+        <text x="285" y="205" text-anchor="middle" class="lbl">group B</text>
+      </>
+    )
+  }
+  {
+    kind === "dag" && (
+      <g transform="translate(0 10)">
+        <g stroke="#A9BBDD" stroke-width="1.2">
+          <path d="M40 40 L120 70 M40 100 L120 70 M40 100 L120 130 M40 160 L120 130 M40 40 L120 130" />
+          <path d="M120 70 L200 40 M120 70 L200 100 M120 130 L200 100 M120 130 L200 160" />
+          <path d="M200 40 L280 70 M200 100 L280 70 M200 100 L280 130 M200 160 L280 130" />
+        </g>
+        <path d="M200 100 L280 70 M120 70 L200 100" class="a-stroke" stroke-width="2" />
+        <g fill="#C9D6F2">
+          <circle cx="40" cy="40" r="8" />
+          <circle cx="40" cy="100" r="8" />
+          <circle cx="40" cy="160" r="8" />
+          <circle cx="120" cy="130" r="8" />
+          <circle cx="200" cy="40" r="8" />
+          <circle cx="200" cy="160" r="8" />
+          <circle cx="280" cy="130" r="8" />
+        </g>
+        <g class="a-fill">
+          <circle cx="120" cy="70" r="9" />
+          <circle cx="200" cy="100" r="9" />
+          <circle cx="280" cy="70" r="11" />
+        </g>
+      </g>
+    )
+  }
+  {
+    kind === "bars" && (
+      <g transform="translate(0 10)">
+        <g class="lbl" font-size="12">
+          <text x="10" y="62">HotStuff</text>
+          <text x="10" y="112">Jolteon</text>
+          <text x="10" y="162">Hotstuff1</text>
+        </g>
+        <g fill="#C9D6F2">
+          <rect x="90" y="48" width="48" height="20" rx="6" />
+          <rect x="144" y="48" width="48" height="20" rx="6" />
+          <rect x="198" y="48" width="48" height="20" rx="6" />
+          <rect x="252" y="48" width="48" height="20" rx="6" />
+          <rect x="306" y="48" width="48" height="20" rx="6" />
+          <rect x="90" y="98" width="48" height="20" rx="6" />
+          <rect x="144" y="98" width="48" height="20" rx="6" />
+          <rect x="198" y="98" width="48" height="20" rx="6" />
+          <rect x="252" y="98" width="48" height="20" rx="6" />
+        </g>
+        <g class="a-fill">
+          <rect x="90" y="148" width="48" height="20" rx="6" />
+          <rect x="144" y="148" width="48" height="20" rx="6" />
+          <rect x="198" y="148" width="48" height="20" rx="6" />
+          <rect x="252" y="148" width="48" height="20" rx="6" fill-opacity="0.45" />
+        </g>
+      </g>
+    )
+  }
+  {
+    kind === "forecast" && (
+      <g transform="translate(0 10)">
+        <path d="M10 150 H350 M10 100 H350 M10 50 H350" stroke="#D5DFF1" />
+        <path d="M10 130 C40 120 60 90 90 100 S140 140 170 110 S220 60 250 90 S300 120 350 80" fill="none" stroke="#A9BBDD" stroke-width="2" />
+        <path d="M10 128 C40 118 60 94 90 102 S140 134 170 112 S220 66 250 92 S300 116 350 84" fill="none" class="a-stroke" stroke-width="2" stroke-dasharray="5 5" />
+        <circle cx="212" cy="52" r="11" fill="#fff" class="a-stroke" stroke-width="2" />
+        <circle cx="212" cy="52" r="3" class="a-fill" />
+      </g>
+    )
+  }
+  {
+    kind === "merge" && (
+      <g transform="translate(0 10)">
+        <g stroke="#A9BBDD" stroke-width="2" fill="none">
+          <path d="M80 40 V160" />
+          <path d="M80 80 C80 110 200 90 200 120" />
+        </g>
+        <g fill="#C9D6F2">
+          <circle cx="80" cy="40" r="10" />
+          <circle cx="80" cy="80" r="10" />
+          <circle cx="80" cy="160" r="10" />
+        </g>
+        <circle cx="200" cy="120" r="10" class="a-fill" />
+        <path d="M200 120 C200 150 80 140 80 160" class="a-stroke" stroke-width="2" fill="none" />
+        <text x="104" y="45" class="lbl" font-size="13">main</text>
+        <text x="220" y="125" font-size="13" fill="#0B1B3A" font-family="Geist Mono, monospace">merged</text>
+      </g>
+    )
+  }
+  {
+    kind === "rings" && (
+      <g>
+        <circle cx="150" cy="110" r="72" class="a-stroke a-soft" stroke-width="1.5" />
+        <circle cx="210" cy="110" r="72" class="a-stroke a-soft" stroke-width="1.5" />
+        <circle cx="180" cy="110" r="5" class="a-fill" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .rv {
+    width: 88%;
+    height: auto;
+    max-height: 100%;
+    position: relative;
+  }
+  .a-fill {
+    fill: var(--accent);
+  }
+  .a-stroke {
+    stroke: var(--accent);
+  }
+  .a-soft {
+    fill: var(--accent);
+    fill-opacity: 0.1;
+  }
+  .lbl {
+    fill: var(--subtle);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+</style>

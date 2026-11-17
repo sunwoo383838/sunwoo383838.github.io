@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { url } from "../utils";
+---
+
+<BaseLayout title="Not found">
+  <section class="nf container">
+    <p class="mono code">404</p>
+    <h1 class="h-section">This page could not be found.</h1>
+    <div class="actions">
+      <a href={url("/")} class="btn btn-primary btn-lg">Home</a>
+      <a href={url("/blog/")} class="btn btn-lg">Blog</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-top: 140px;
+    padding-bottom: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .code {
+    margin: 0;
+    color: var(--accent);
+    font-size: 14px;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+  }
+</style>

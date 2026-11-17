@@ -1,0 +1,481 @@
+---
+// 홈 화면 연구 캐러셀. src/content/research의 글을 최신순으로 보여 줍니다.
+// 가운데 카드가 현재 연구, 양옆 뒤로 이전/다음 연구가 흐릿하게 겹쳐 있습니다.
+import { Image } from "astro:assets";
+import ResearchVisual from "./ResearchVisual.astro";
+import { SITE } from "../site.config";
+import { getResearch, url } from "../utils";
+
+const items = await getResearch();
+const N = items.length;
+
+// 서버에서 첫 화면 위치를 미리 계산해 두면 JS가 늦게 로드돼도 깜빡이지 않습니다.
+function place(k: number, pos: number) {
+  let off = (((k - pos) % N) + N) % N;
+  if (off >= N / 2) off -= N;
+  const a = Math.min(Math.abs(off), 2);
+  const dir = off >= 0 ? 1 : -1;
+  const x = dir * (a <= 1 ? 50 * a : 50 + 30 * (a - 1));
+  const s = a <= 1 ? 1 - 0.16 * a : 0.84 - 0.14 * (a - 1);
+  const op = a <= 1 ? 1 - 0.45 * a : 0.55 - 0.55 * (a - 1);
+  const bl = a <= 1 ? 2 * a : 2 + 4 * (a - 1);
+  return [
+    `transform: translateX(calc(-50% + ${x.toFixed(2)}%)) scale(${s.toFixed(4)})`,
+    `opacity: ${op.toFixed(3)}`,
+    `filter: ${bl < 0.05 ? "none" : `blur(${bl.toFixed(2)}px)`}`,
+    `z-index: ${100 - Math.round(a * 20)}`,
+    `visibility: ${a < 1.98 ? "visible" : "hidden"}`,
+  ].join("; ");
+}
+
+const linkLabel: Record<string, string> = {
+  paper: "Paper",
+  code: "Code",
+  pr: "View PR ↗",
+  website: "Website ↗",
+};
+---
+
+<section id="research" class="research">
+  <div class="container head reveal">
+    <h2 class="h-section">Research</h2>
+  </div>
+
+  {
+    N > 0 && (
+      <div
+        class="container carousel"
+        data-carousel
+        data-interval={SITE.carouselInterval}
+        aria-roledescription="carousel"
+        aria-label="Research"
+      >
+        <div class="stage">
+          {items.map((item, k) => {
+            const d = item.data;
+            const links = Object.entries(d.links).filter(([, v]) => !!v) as [string, string][];
+            return (
+              <article
+                class="ccard"
+                data-card
+                style={place(k, 0)}
+                aria-roledescription="slide"
+                aria-label={`${k + 1} of ${N}: ${d.title}`}
+                inert={k !== 0}
+              >
+                <div class="body">
+                  <div class="badges">
+                    {k === 0 && <span class="badge badge-solid">Latest</span>}
+                    <span class="badge badge-accent">{d.status}</span>
+                    {d.tag && <span class="badge">{d.tag}</span>}
+                  </div>
+                  <div class="titles">
+                    <h3 class="ctitle">{d.title}</h3>
+                    {d.subtitle && <p class="sub">{d.subtitle}</p>}
+                  </div>
+                  <p class="summary">{d.summary}</p>
+                  {d.stack && <p class="stack mono">{d.stack}</p>}
+                  <div class="actions">
+                    {links.slice(0, 1).map(([key, href]) => (
+                      <a href={href} class="btn btn-primary" target="_blank" rel="noopener">
+                        {linkLabel[key]}
+                      </a>
+                    ))}
+                    <a href={url(`/research/${item.id}/`)} class={links.length ? "btn" : "btn btn-primary"}>
+                      Learn more →
+                    </a>
+                  </div>
+                </div>
+                <div class="cvis">
+                  <div class="dots fill" aria-hidden="true" />
+                  {d.image ? (
+                    <Image src={d.image} alt="" class="cimg" widths={[480, 720]} sizes="(max-width: 760px) 90vw, 420px" />
+                  ) : (
+                    <ResearchVisual kind={d.visual} />
+                  )}
+                </div>
+              </article>
+            );
+          })}
+
+          {N > 1 && (
+            <>
+              <button type="button" class="arrow prev" data-prev aria-label="Previous research">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" /></svg>
+              </button>
+              <button type="button" class="arrow next" data-next aria-label="Next research">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+              </button>
+            </>
+          )}
+        </div>
+
+        {N > 1 && (
+          <div class="progress" role="group" aria-label="Choose research">
+            {items.map((item, k) => (
+              <button
+                type="button"
+                class="seg"
+                data-go={k}
+                aria-label={`Go to research ${k + 1}: ${item.data.title}`}
+                aria-current={k === 0 ? "true" : "false"}
+              >
+                <span class="track">
+                  <span class="fillbar" />
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .research {
+    padding: 96px 0 104px;
+    overflow-x: clip;
+  }
+  .head {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+  }
+  .carousel {
+    margin-top: 40px;
+  }
+  .stage {
+    position: relative;
+    height: 640px;
+    isolation: isolate;
+    z-index: 0;
+    touch-action: pan-y;
+  }
+  .ccard {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    width: min(880px, 80%);
+    height: 580px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    will-change: transform, opacity, filter;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 40px;
+    min-width: 0;
+  }
+  .body > * {
+    flex-shrink: 0;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .titles {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ctitle {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .sub {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .summary {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+    text-wrap: pretty;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .stack {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--subtle);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+  }
+  .cvis {
+    position: relative;
+    background: #eef3ff;
+    border-left: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .fill {
+    position: absolute;
+    inset: 0;
+  }
+  .cimg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .arrow {
+    position: absolute;
+    top: 50%;
+    margin-top: -28px;
+    z-index: 200;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .arrow:hover {
+    transform: scale(1.06);
+  }
+  .prev {
+    left: 0;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--accent);
+    box-shadow: 0 8px 20px -10px rgba(11, 27, 58, 0.3);
+  }
+  .next {
+    right: 0;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 20px -8px rgba(29, 91, 255, 0.5);
+  }
+
+  .progress {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+  }
+  .seg {
+    height: 44px;
+    width: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: width 0.4s ease;
+  }
+  .seg[aria-current="true"] {
+    width: 64px;
+  }
+  .track {
+    display: block;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .fillbar {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+  }
+
+  @media (max-width: 760px) {
+    .research {
+      padding: 64px 0 72px;
+    }
+    .carousel {
+      margin-top: 24px;
+    }
+    .stage {
+      height: 700px;
+    }
+    .ccard {
+      width: 88%;
+      height: 660px;
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, 1fr) 170px;
+    }
+    .body {
+      padding: 26px;
+      overflow: hidden;
+    }
+    .sub,
+    .stack {
+      display: none;
+    }
+    .summary {
+      -webkit-line-clamp: 6;
+    }
+    .ctitle {
+      font-size: 30px;
+    }
+    .cvis {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+    /* 모바일에서는 스와이프와 아래 진행 바로 넘깁니다 */
+    .arrow {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  function setupCarousel(root: HTMLElement) {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-card]"));
+    const segs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-go]"));
+    const N = cards.length;
+    if (N < 2) return;
+
+    const interval = Number(root.dataset.interval || 0);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let index = 0; // 현재 카드
+    let pos = 0; // 애니메이션 중인 연속 위치
+    let progress = 0; // 0..1 자동 전환 진행도
+    let animating = false;
+    let paused = false;
+    let visible = true;
+    let raf = 0;
+    let last = performance.now();
+
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    function render() {
+      cards.forEach((card, k) => {
+        let off = (((k - pos) % N) + N) % N;
+        if (off >= N / 2) off -= N;
+        const a = Math.min(Math.abs(off), 2);
+        const dir = off >= 0 ? 1 : -1;
+        const x = dir * (a <= 1 ? 50 * a : 50 + 30 * (a - 1));
+        const s = a <= 1 ? 1 - 0.16 * a : 0.84 - 0.14 * (a - 1);
+        const op = a <= 1 ? 1 - 0.45 * a : 0.55 - 0.55 * (a - 1);
+        const bl = a <= 1 ? 2 * a : 2 + 4 * (a - 1);
+        card.style.transform = `translateX(calc(-50% + ${x.toFixed(2)}%)) scale(${s.toFixed(4)})`;
+        card.style.opacity = op.toFixed(3);
+        card.style.filter = bl < 0.05 ? "none" : `blur(${bl.toFixed(2)}px)`;
+        card.style.zIndex = String(100 - Math.round(a * 20));
+        card.style.visibility = a < 1.98 ? "visible" : "hidden";
+      });
+    }
+
+    function renderProgress() {
+      segs.forEach((seg, k) => {
+        seg.setAttribute("aria-current", k === index ? "true" : "false");
+        const bar = seg.querySelector<HTMLElement>(".fillbar");
+        if (bar) bar.style.width = k === index ? `${(progress * 100).toFixed(1)}%` : "0%";
+      });
+    }
+
+    function goTo(target: number) {
+      target = ((target % N) + N) % N;
+      let d = (((target - index) % N) + N) % N;
+      if (d > N / 2) d -= N;
+      if (d === 0) return;
+      cards[index].inert = true;
+      index = target;
+      cards[index].inert = false;
+      progress = 0;
+      renderProgress();
+
+      const from = pos;
+      const to = Math.round(from) + d;
+      if (reduce) {
+        pos = to;
+        render();
+        return;
+      }
+      const dur = 650 + 250 * Math.abs(d);
+      const start = performance.now();
+      animating = true;
+      const frame = (now: number) => {
+        const t = Math.min(1, (now - start) / dur);
+        pos = from + (to - from) * ease(t);
+        render();
+        if (t < 1) requestAnimationFrame(frame);
+        else animating = false;
+      };
+      requestAnimationFrame(frame);
+    }
+
+    function tick(now: number) {
+      const dt = now - last;
+      last = now;
+      if (interval > 0 && !paused && visible && !animating && !document.hidden) {
+        progress += dt / interval;
+        if (progress >= 1) goTo(index + 1);
+        else renderProgress();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    root.querySelector("[data-prev]")?.addEventListener("click", () => goTo(index - 1));
+    root.querySelector("[data-next]")?.addEventListener("click", () => goTo(index + 1));
+    segs.forEach((seg) => seg.addEventListener("click", () => goTo(Number(seg.dataset.go))));
+
+    root.addEventListener("mouseenter", () => (paused = true));
+    root.addEventListener("mouseleave", () => (paused = false));
+    root.addEventListener("focusin", () => (paused = true));
+    root.addEventListener("focusout", () => (paused = false));
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") goTo(index - 1);
+      if (e.key === "ArrowRight") goTo(index + 1);
+    });
+
+    // 터치 스와이프
+    let sx = 0;
+    let sy = 0;
+    const stage = root.querySelector<HTMLElement>(".stage");
+    stage?.addEventListener("pointerdown", (e) => {
+      sx = e.clientX;
+      sy = e.clientY;
+    });
+    stage?.addEventListener("pointerup", (e) => {
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - sy)) goTo(index + (dx < 0 ? 1 : -1));
+    });
+
+    // 화면 밖에 있을 때는 자동 전환을 멈춥니다
+    new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), { threshold: 0.3 }).observe(root);
+
+    render();
+    renderProgress();
+    raf = requestAnimationFrame(tick);
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach(setupCarousel);
+</script>

@@ -1,0 +1,143 @@
+---
+import { getCollection } from "astro:content";
+import { SITE } from "../site.config";
+
+const papers = (await getCollection("papers")).sort((a, b) => a.data.order - b.data.order);
+const labels: Record<string, string> = { pdf: "PDF", code: "Code", doi: "DOI" };
+---
+
+<section id="papers" class="papers">
+  <div class="container grid reveal">
+    <div class="intro">
+      <h2 class="h-section">Papers</h2>
+      {
+        SITE.links.scholar && (
+          <a href={SITE.links.scholar} class="scholar" target="_blank" rel="noopener">
+            Google Scholar ↗
+          </a>
+        )
+      }
+    </div>
+    <ul class="list">
+      {
+        papers.map(({ data }) => {
+          const links = Object.entries(data.links).filter(([, v]) => !!v) as [string, string][];
+          return (
+            <li class="item">
+              <div class="text">
+                <span class:list={["venue mono", { hl: data.highlight }]}>{data.venue}</span>
+                <span class="title">{data.title}</span>
+                <span class="authors">
+                  {data.authors.map((a, i) => (
+                    <>
+                      {i > 0 && ", "}
+                      {a === SITE.name ? <strong>{a}</strong> : a}
+                    </>
+                  ))}
+                </span>
+              </div>
+              {links.length > 0 && (
+                <div class="links">
+                  {links.map(([k, href]) => (
+                    <a href={href} class="btn mono small" target="_blank" rel="noopener">
+                      {labels[k]}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .papers {
+    padding: 32px 0 112px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 48px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .scholar {
+    align-self: start;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 2px;
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    justify-content: space-between;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .text {
+    flex: 1 1 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .venue {
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .venue.hl {
+    color: var(--accent-ink);
+  }
+  .title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .authors {
+    font-size: 14px;
+    color: var(--subtle);
+  }
+  .authors strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .links {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .small {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 12px;
+  }
+  @media (max-width: 640px) {
+    .papers {
+      padding: 8px 0 72px;
+    }
+    .title {
+      font-size: 18px;
+    }
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

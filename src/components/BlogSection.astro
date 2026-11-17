@@ -1,0 +1,110 @@
+---
+// 홈 화면 Blog 섹션: 왼쪽 대표 글, 오른쪽 최근 글 목록 + 태그 검색
+import FeaturedPost from "./FeaturedPost.astro";
+import PostRow from "./PostRow.astro";
+import TagSearch from "./TagSearch.astro";
+import { getPosts, pickFeatured, url } from "../utils";
+
+const posts = await getPosts();
+const featured = pickFeatured(posts);
+const rest = posts.filter((p) => p !== featured).slice(0, 6);
+---
+
+<section id="blog" class="blog" data-search-scope>
+  <div class="container wrap reveal">
+    <div class="head">
+      <h2 class="h-section">Blog</h2>
+      {rest.length > 0 && <div class="search-wrap"><TagSearch id="home-tag-search" /></div>}
+    </div>
+
+    {
+      posts.length === 0 ? (
+        <p class="empty">No posts yet.</p>
+      ) : (
+        <div class:list={["grid", { single: rest.length === 0 }]}>
+          {featured && <FeaturedPost post={featured} wide={rest.length === 0} />}
+          {rest.length > 0 && (
+            <div class="list">
+              {rest.map((p) => (
+                <PostRow post={p} />
+              ))}
+              <p class="empty-row" data-search-empty hidden>
+                No posts tagged “<span data-search-term />”.
+              </p>
+              <a href={url("/blog/")} class="all">
+                All posts →
+              </a>
+            </div>
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .blog {
+    padding: 112px 0;
+    background: var(--bg-tint);
+    border-top: 1px solid var(--line-2);
+    border-bottom: 1px solid var(--line-2);
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+  }
+  .search-wrap {
+    flex: 0 1 360px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 24px;
+  }
+  .grid.single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .empty,
+  .empty-row {
+    margin: 0;
+    padding: 28px;
+    color: var(--subtle);
+  }
+  @media (max-width: 640px) {
+    .blog {
+      padding: 72px 0;
+    }
+    .wrap {
+      gap: 32px;
+    }
+    .search-wrap {
+      flex: 1 1 100%;
+    }
+  }
+</style>

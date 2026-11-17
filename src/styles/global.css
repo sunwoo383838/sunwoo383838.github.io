@@ -1,0 +1,373 @@
+/* ───────── Design tokens ─────────
+   강조색을 바꾸려면 --accent 계열만 수정하세요. */
+:root {
+  --accent: #1d5bff;
+  --accent-ink: #1946c8; /* 연한 배경 위 강조 글자 */
+  --accent-soft: #eaf0ff; /* 배지/카드 배경 */
+  --accent-glow: rgba(29, 91, 255, 0.16);
+
+  --ink: #0b1b3a;
+  --ink-2: #33415c;
+  --muted: #4a5873;
+  --subtle: #5d6a84;
+  --line: #dce4f2;
+  --line-2: #e4eaf5;
+  --line-strong: #c3d0e8;
+  --bg: #ffffff;
+  --bg-soft: #f7f9fe;
+  --bg-tint: #f4f7fd;
+  --dot: #c9d6f2;
+
+  --radius-lg: 28px;
+  --radius-md: 24px;
+  --shadow-card: 0 30px 60px -30px rgba(11, 27, 58, 0.28), 0 2px 6px rgba(11, 27, 58, 0.06);
+
+  --font-sans: "Geist", "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --max: 1240px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent);
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.mono {
+  font-family: var(--font-mono);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ───────── Headings ───────── */
+.h-section {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 48px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* ───────── Buttons & chips ───────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-primary:hover {
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(29, 91, 255, 0.6);
+}
+.btn-lg {
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 15px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #f1f4f9;
+  color: var(--muted);
+}
+.badge-accent {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.badge-solid {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.chip {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.chip[aria-pressed="true"],
+.chip[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ───────── Decorative backgrounds ───────── */
+.dots {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* ───────── Motion ───────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.d1 {
+  animation-delay: 0.08s;
+}
+.d2 {
+  animation-delay: 0.18s;
+}
+.d3 {
+  animation-delay: 0.3s;
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .reveal {
+    animation: none;
+  }
+}
+
+/* ───────── Post list (blog index + home) ───────── */
+.post-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--line-2);
+  transition: background 0.2s ease;
+}
+.post-row:hover {
+  background: var(--bg-tint);
+  color: var(--ink);
+}
+.post-row .meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--subtle);
+}
+.post-row .title {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.post-row .arrow {
+  flex: 0 0 auto;
+  color: #8c98b0;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+.post-row:hover .arrow {
+  transform: translateX(4px);
+  color: var(--accent);
+}
+
+/* ───────── Prose (blog post / research detail) ───────── */
+.prose {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--ink-2);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.prose h2 {
+  font-size: 28px;
+  margin-top: 2.2em;
+}
+.prose h3 {
+  font-size: 21px;
+  margin-top: 1.8em;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table {
+  margin-bottom: 0;
+}
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose strong {
+  color: var(--ink);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--ink-2);
+}
+.prose blockquote > :first-child {
+  margin-top: 0;
+}
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.prose :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #eef2f9;
+  color: var(--ink);
+}
+.prose pre {
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft) !important;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  display: block;
+  overflow-x: auto;
+}
+.prose th,
+.prose td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.prose th {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--bg-soft);
+}
+.prose img {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.5em 0;
+}
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+/* 글이 적은 페이지에서도 푸터가 화면 아래쪽에 있도록 */
+main {
+  min-height: calc(100vh - 140px);
+}
+
+[hidden] {
+  display: none !important;
+}

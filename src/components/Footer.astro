@@ -1,0 +1,33 @@
+---
+import { SITE } from "../site.config";
+import { url } from "../utils";
+const year = new Date().getFullYear();
+---
+
+<footer class="container footer mono">
+  <span>© {year} {SITE.name}</span>
+  <nav aria-label="Footer">
+    {SITE.links.github && <a href={SITE.links.github} target="_blank" rel="noopener">GitHub</a>}
+    <a href={url("/rss.xml")}>RSS</a>
+    <span>Built with Astro</span>
+  </nav>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 28px;
+    padding-bottom: 48px;
+    border-top: 1px solid var(--line-2);
+    font-size: 13px;
+    color: var(--subtle);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+</style>

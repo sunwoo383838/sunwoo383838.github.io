@@ -1,0 +1,88 @@
+---
+// 블로그 메인 그리드 카드
+import type { CollectionEntry } from "astro:content";
+import PostCover from "./PostCover.astro";
+import { formatDate, readingTime, url } from "../utils";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  featured?: boolean; // 검색 중에만 보이는 대표 글 카드
+}
+const { post, featured = false } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+---
+
+<a href={url(`/blog/${post.id}/`)} class="card" data-tags={tags.join(" ")} data-featured={featured ? "true" : undefined} hidden={featured}>
+  <PostCover post={post} />
+  <div class="body">
+    {tags.length > 0 && <span class="tags mono">{tags.map((t) => `#${t}`).join("  ")}</span>}
+    <h3 class="title">{title}</h3>
+    <p class="desc">{description}</p>
+    <span class="meta mono">{formatDate(pubDate)} · {readingTime(post.body)} min</span>
+  </div>
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .card:hover {
+    color: var(--ink);
+    transform: translateY(-6px);
+    box-shadow: 0 30px 50px -30px rgba(11, 27, 58, 0.35);
+    border-color: var(--line-strong);
+  }
+  .card:hover .title {
+    color: var(--accent);
+  }
+  .card:hover :global(.img),
+  .card:hover :global(.inner) {
+    transform: scale(1.04);
+  }
+  .body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 26px 26px 24px;
+  }
+  .tags {
+    font-size: 12px;
+    color: var(--accent-ink);
+    word-spacing: 2px;
+  }
+  .title {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    transition: color 0.2s ease;
+  }
+  .desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .meta {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+  }
+</style>

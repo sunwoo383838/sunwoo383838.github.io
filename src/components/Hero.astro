@@ -1,0 +1,180 @@
+---
+import { SITE } from "../site.config";
+import { url } from "../utils";
+const { hero, keywords } = SITE;
+const loop = [...keywords, ...keywords];
+---
+
+<section class="hero">
+  <div class="dots hero-dots" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="inner">
+    {
+      hero.badge && (
+        <a href={url(hero.badge.href)} class="notice rise">
+          <span class="label">{hero.badge.label}</span>
+          {hero.badge.text} →
+        </a>
+      )
+    }
+    <h1 class="title rise d1">
+      {hero.title} <span class="hl">{hero.highlight}</span>
+    </h1>
+    <p class="intro rise d2">{hero.intro}</p>
+    <div class="actions rise d3">
+      <a href={url("/#research")} class="btn btn-primary btn-lg">
+        Explore research
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+      </a>
+      <a href={url("/blog/")} class="btn btn-lg">Technical Blog</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee mono">
+    {
+      loop.map((k) => (
+        <>
+          <span>{k}</span>
+          <span class="star">✳</span>
+        </>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 120px 24px 96px;
+  }
+  .hero-dots {
+    position: absolute;
+    inset: -80px 0 0 0;
+    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 25%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 25%, transparent 100%);
+  }
+  .glow {
+    position: absolute;
+    width: 1000px;
+    max-width: 100vw;
+    height: 640px;
+    left: 50%;
+    top: -140px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, var(--accent-glow), transparent);
+    pointer-events: none;
+  }
+  .inner {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+  }
+  .notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: 13px;
+    color: var(--ink-2);
+    box-shadow: 0 4px 14px -8px rgba(11, 27, 58, 0.2);
+  }
+  .notice .label {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .title {
+    margin: 0;
+    font-size: clamp(44px, 7.4vw, 84px);
+    line-height: 1.02;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    max-width: 12em;
+    text-wrap: balance;
+  }
+  .hl {
+    color: var(--accent);
+  }
+  .intro {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 36em;
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 8px;
+  }
+
+  .marquee-wrap {
+    border-top: 1px solid var(--line-2);
+    border-bottom: 1px solid var(--line-2);
+    background: var(--bg-soft);
+    padding: 18px 0;
+    overflow: hidden;
+  }
+  .marquee {
+    display: flex;
+    gap: 48px;
+    width: max-content;
+    font-size: 14px;
+    color: var(--subtle);
+    white-space: nowrap;
+    animation: marquee 38s linear infinite;
+  }
+  .star {
+    color: var(--accent);
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding: 72px 20px 56px;
+    }
+    .inner {
+      gap: 22px;
+    }
+    .notice {
+      font-size: 12px;
+      text-align: left;
+    }
+    .intro {
+      font-size: 17px;
+    }
+    .actions {
+      width: 100%;
+      flex-direction: column;
+    }
+    .actions :global(.btn) {
+      justify-content: center;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      animation: none;
+    }
+  }
+</style>

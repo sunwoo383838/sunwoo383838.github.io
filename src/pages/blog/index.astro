@@ -1,0 +1,8 @@
+---
+import BlogIndex from "../../components/BlogIndex.astro";
+import { getPosts } from "../../utils";
+
+const posts = await getPosts();
+---
+
+<BlogIndex posts={posts} />

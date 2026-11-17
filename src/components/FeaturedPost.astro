@@ -1,0 +1,154 @@
+---
+// 큰 대표 글 카드. 홈 Blog 섹션(세로형)과 블로그 메인(가로형, wide)에서 씁니다.
+import type { CollectionEntry } from "astro:content";
+import PostCover from "./PostCover.astro";
+import { formatDate, readingTime, url } from "../utils";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  wide?: boolean;
+  badge?: string;
+}
+const { post, wide = false, badge } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+---
+
+<a href={url(`/blog/${post.id}/`)} class:list={["featured", { wide }]}>
+  <PostCover post={post} height={wide ? "100%" : "300px"} sizes={wide ? "(max-width: 900px) 100vw, 620px" : "(max-width: 900px) 100vw, 600px"}>
+    {badge && <span class="badge-pos badge badge-solid">{badge}</span>}
+  </PostCover>
+  <div class="text">
+    {
+      wide && tags.length > 0 && (
+        <div class="tags">
+          {tags.map((t) => (
+            <span class="badge badge-accent">#{t}</span>
+          ))}
+        </div>
+      )
+    }
+    {!wide && <span class="meta mono">{tags.map((t) => `#${t}`).join(" ")}{tags.length ? " · " : ""}{formatDate(pubDate)} · {readingTime(post.body)} min</span>}
+    <h3 class="title">{title}</h3>
+    <p class="desc">{description}</p>
+    {
+      wide && (
+        <div class="foot">
+          <span class="meta mono">
+            {formatDate(pubDate)} · {readingTime(post.body)} min read
+          </span>
+          <span class="read">
+            Read post
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+          </span>
+        </div>
+      )
+    }
+  </div>
+</a>
+
+<style>
+  .featured {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow: 0 20px 40px -28px rgba(11, 27, 58, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .featured:hover {
+    color: var(--ink);
+    transform: translateY(-4px);
+    box-shadow: 0 30px 50px -28px rgba(11, 27, 58, 0.3);
+  }
+  .featured:hover .title {
+    color: var(--accent);
+  }
+  .featured:hover :global(.img),
+  .featured:hover :global(.inner) {
+    transform: scale(1.04);
+  }
+  .wide {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+    border-radius: 32px;
+    box-shadow: 0 40px 80px -50px rgba(11, 27, 58, 0.35);
+  }
+  .wide > :global(.cover) {
+    min-height: 420px;
+  }
+  .badge-pos {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    z-index: 1;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px;
+  }
+  .wide .text {
+    justify-content: center;
+    gap: 20px;
+    padding: 56px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .title {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    transition: color 0.2s ease;
+  }
+  .wide .title {
+    font-size: clamp(30px, 3.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+  .desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .wide .desc {
+    font-size: 17px;
+  }
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-2);
+  }
+  .read {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  @media (max-width: 600px) {
+    .wide .text {
+      padding: 28px;
+    }
+    .wide > :global(.cover) {
+      min-height: 240px;
+    }
+  }
+</style>

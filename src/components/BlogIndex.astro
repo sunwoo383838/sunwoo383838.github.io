@@ -1,0 +1,309 @@
+---
+// 블로그 메인(/blog/)과 태그 페이지(/blog/tags/<tag>/)가 함께 쓰는 화면.
+// 모든 내용은 src/content/blog의 마크다운에서 만들어집니다.
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FeaturedPost from "./FeaturedPost.astro";
+import PostCard from "./PostCard.astro";
+import TagSearch from "./TagSearch.astro";
+import { BLOG, SITE } from "../site.config";
+import { pickFeatured, url } from "../utils";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  tag?: string; // 태그 페이지일 때
+}
+const { posts, tag } = Astro.props;
+const featured = tag ? undefined : pickFeatured(posts);
+const rest = featured ? posts.filter((p) => p !== featured) : posts;
+const pageTitle = tag ? `#${tag}` : `${BLOG.title} ${BLOG.highlight}`;
+---
+
+<BaseLayout title={tag ? `#${tag} — Blog` : "Blog"} description={tag ? `Posts tagged ${tag}` : BLOG.intro}>
+  <div data-search-scope>
+    <section class="hero">
+      <div class="dots hero-dots" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="lead">
+          <a href={url(tag ? "/blog/" : "/")} class="back mono">← {tag ? "All posts" : "Home"}</a>
+          {
+            tag ? (
+              <h1 class="title rise">
+                <span class="hl">#</span>
+                {tag}
+              </h1>
+            ) : (
+              <h1 class="title rise">
+                {BLOG.title} <span class="hl">{BLOG.highlight}</span>
+              </h1>
+            )
+          }
+          {!tag && <p class="intro rise d1">{BLOG.intro}</p>}
+        </div>
+        {
+          !tag && (
+            <div class="search-col rise d2">
+              <TagSearch id="blog-tag-search" size="lg" />
+              <p class="count mono" aria-live="polite" data-search-count data-total={posts.length}>
+                {posts.length} {posts.length === 1 ? "post" : "posts"}
+              </p>
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    {
+      featured && (
+        <section class="container featured-wrap" data-hide-on-search>
+          <FeaturedPost post={featured} wide badge="Latest" />
+        </section>
+      )
+    }
+
+    <section class="container list">
+      <div class="list-head">
+        <h2 class="list-title" data-search-title data-default={tag ? `${posts.length} ${posts.length === 1 ? "post" : "posts"}` : "All posts"} data-results="Results">
+          {tag ? `${posts.length} ${posts.length === 1 ? "post" : "posts"}` : "All posts"}
+        </h2>
+        <a href={url("/rss.xml")} class="mono rss">RSS ↗</a>
+      </div>
+
+      {
+        posts.length === 0 ? (
+          <p class="none">No posts yet.</p>
+        ) : (
+          <div class="grid">
+            {featured && <PostCard post={featured} featured />}
+            {rest.map((p) => (
+              <PostCard post={p} />
+            ))}
+          </div>
+        )
+      }
+
+      <div class="empty" data-search-empty hidden>
+        <p>No posts tagged “<span data-search-term></span>”.</p>
+        <button type="button" class="btn" data-search-clear-all>Show all posts</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="container">
+    <div class="subscribe">
+      <div aria-hidden="true" class="sub-glow"></div>
+      <div class="sub-text">
+        <span class="sub-title">Follow new posts</span>
+        <span class="sub-desc">Subscribe with any RSS reader.</span>
+      </div>
+      <a href={url("/rss.xml")} class="sub-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1.5" fill="currentColor"></circle></svg>
+        RSS feed
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // "Show all posts" 버튼 → 검색창 비우기
+  document.querySelectorAll<HTMLButtonElement>("[data-search-clear-all]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const scope = btn.closest("[data-search-scope]");
+      scope?.querySelector<HTMLButtonElement>("[data-search-clear]")?.click();
+    }),
+  );
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 96px 0 64px;
+  }
+  .hero-dots {
+    position: absolute;
+    inset: -80px 0 0 0;
+    -webkit-mask-image: radial-gradient(ellipse 60% 80% at 70% 30%, #000 20%, transparent 100%);
+    mask-image: radial-gradient(ellipse 60% 80% at 70% 30%, #000 20%, transparent 100%);
+  }
+  .hero-inner {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 40px;
+  }
+  .lead {
+    flex: 1 1 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .back {
+    align-self: start;
+    font-size: 13px;
+    color: var(--subtle);
+  }
+  .title {
+    margin: 0;
+    font-size: clamp(52px, 7.5vw, 88px);
+    line-height: 0.98;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+  }
+  .hl {
+    color: var(--accent);
+  }
+  .intro {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 34em;
+    text-wrap: pretty;
+  }
+  .search-col {
+    flex: 0 1 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .count {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    color: var(--subtle);
+  }
+  .featured-wrap {
+    padding-bottom: 72px;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-bottom: 96px;
+  }
+  .list-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .list-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .rss {
+    font-size: 13px;
+    color: var(--subtle);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+    gap: 28px;
+  }
+  .none {
+    margin: 0;
+    color: var(--subtle);
+  }
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 72px 24px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+    text-align: center;
+  }
+  .empty p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .subscribe {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 112px;
+    padding: 48px;
+    border-radius: 32px;
+    background: var(--ink);
+    color: #fff;
+  }
+  .sub-glow {
+    position: absolute;
+    right: -80px;
+    top: -120px;
+    width: 420px;
+    height: 420px;
+    border-radius: 999px;
+    background: radial-gradient(closest-side, rgba(29, 91, 255, 0.55), transparent);
+  }
+  .sub-text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sub-title {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .sub-desc {
+    font-size: 15px;
+    color: #c9d3e6;
+  }
+  .sub-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .sub-btn:hover {
+    color: var(--accent);
+  }
+  @media (max-width: 600px) {
+    .hero {
+      padding: 64px 0 40px;
+    }
+    .hero-inner {
+      gap: 28px;
+    }
+    .intro {
+      font-size: 17px;
+    }
+    .featured-wrap {
+      padding-bottom: 48px;
+    }
+    .list {
+      padding-bottom: 64px;
+    }
+    .grid {
+      gap: 20px;
+    }
+    .subscribe {
+      padding: 32px 24px;
+      margin-bottom: 72px;
+    }
+    .sub-title {
+      font-size: 24px;
+    }
+  }
+</style>

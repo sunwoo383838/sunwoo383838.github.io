@@ -1,0 +1,94 @@
+---
+// cover 이미지가 없는 글에 들어가는 분야별 그림 (utils.ts의 illustrationFor가 종류를 고릅니다)
+import type { Illustration } from "../utils";
+interface Props {
+  kind: Illustration;
+  class?: string;
+}
+const { kind, class: cls } = Astro.props;
+---
+
+<svg viewBox="0 0 240 140" class:list={["pi", cls]} aria-hidden="true">
+  {
+    kind === "nodes" && (
+      <>
+        <g stroke="#A9BBDD" stroke-width="1.2" fill="none">
+          <path d="M120 22 L188 62 L162 120 L78 120 L52 62 Z" />
+          <path d="M120 22 L162 120 M120 22 L78 120 M52 62 L188 62" />
+        </g>
+        <g fill="#fff" class="a-stroke" stroke-width="2">
+          <circle cx="120" cy="22" r="9" />
+          <circle cx="188" cy="62" r="9" />
+          <circle cx="162" cy="120" r="9" />
+          <circle cx="52" cy="62" r="9" />
+        </g>
+        <circle cx="78" cy="120" r="9" fill="#fff" stroke="#8C98B0" stroke-width="2" stroke-dasharray="3 3" />
+      </>
+    )
+  }
+  {
+    kind === "lock" && (
+      <>
+        <rect x="78" y="56" width="84" height="64" rx="12" fill="#fff" class="a-stroke" stroke-width="2" />
+        <path d="M96 56 V40 a24 24 0 0 1 48 0 V56" fill="none" class="a-stroke" stroke-width="2" />
+        <circle cx="120" cy="86" r="7" class="a-fill" />
+        <g class="lbl">
+          <text x="18" y="40">g^x</text>
+          <text x="190" y="40">H(m)</text>
+          <text x="22" y="120">π</text>
+          <text x="196" y="120">σ</text>
+        </g>
+      </>
+    )
+  }
+  {
+    kind === "groups" && (
+      <>
+        <rect x="14" y="30" width="80" height="80" rx="16" fill="#fff" stroke="#A9BBDD" stroke-dasharray="4 4" />
+        <rect x="146" y="30" width="80" height="80" rx="16" fill="#fff" stroke="#A9BBDD" stroke-dasharray="4 4" />
+        <g fill="#C9D6F2">
+          <circle cx="38" cy="56" r="7" />
+          <circle cx="66" cy="84" r="7" />
+          <circle cx="174" cy="56" r="7" />
+          <circle cx="202" cy="84" r="7" />
+        </g>
+        <rect x="86" y="62" width="16" height="16" rx="5" class="a-fill" />
+        <rect x="138" y="62" width="16" height="16" rx="5" class="a-fill" />
+        <path d="M102 70 H138" class="a-stroke" stroke-width="2" stroke-dasharray="5 5" />
+      </>
+    )
+  }
+  {
+    kind === "rings" && (
+      <>
+        <circle cx="102" cy="70" r="46" class="a-stroke a-soft" stroke-width="1.5" />
+        <circle cx="138" cy="70" r="46" class="a-stroke a-soft" stroke-width="1.5" />
+        <circle cx="120" cy="70" r="4" class="a-fill" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .pi {
+    position: relative;
+    width: 62%;
+    max-width: 320px;
+    height: auto;
+  }
+  .a-fill {
+    fill: var(--accent);
+  }
+  .a-stroke {
+    stroke: var(--accent);
+  }
+  .a-soft {
+    fill: var(--accent);
+    fill-opacity: 0.1;
+  }
+  .lbl {
+    fill: var(--subtle);
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+</style>

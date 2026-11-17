@@ -1,0 +1,28 @@
+# 홈 화면 Papers 목록. order가 작을수록 위에 표시됩니다.
+# 링크를 비워 두면 해당 버튼이 숨겨집니다.
+- id: aamas-2027
+  title: "Asking Across Group Boundaries: Request Mediation and Information Selection in LLM Multi-Agent Systems"
+  venue: "AAMAS 2027 · Under review"
+  authors: ["Sunwoo Lim", "Kwanwoo Kim"]
+  order: 1
+  highlight: true
+  links:
+    pdf: ""
+
+# TODO: 논문 제목과 공저자가 정해지면 바꾸세요
+- id: mysticeti-vote
+  title: "Mysticeti Vote: [PAPER TITLE]"
+  venue: "In preparation"
+  authors: ["Sunwoo Lim", "[CO-AUTHORS]"]
+  order: 2
+  links:
+    code: ""
+
+# TODO: venue 표기 확인
+- id: hotstuff1
+  title: "Hotstuff1: Analysis of Single-Vote-Phase Commit in BFT Consensus"
+  venue: "Technical report · 2025"
+  authors: ["Sunwoo Lim"]
+  order: 3
+  links:
+    code: "https://github.com/sunwoo383838/hotstuff/tree/hotstuff1"

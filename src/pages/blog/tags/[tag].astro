@@ -1,0 +1,18 @@
+---
+// 글에 쓰인 모든 태그마다 /blog/tags/<tag>/ 페이지가 자동으로 생깁니다.
+import BlogIndex from "../../../components/BlogIndex.astro";
+import { getPosts } from "../../../utils";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BlogIndex posts={posts} tag={tag} />

@@ -1,0 +1,125 @@
+---
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import PostLayout from "../../layouts/PostLayout.astro";
+import { formatDate, getPosts, readingTime, url } from "../../utils";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, pubDate, updatedDate, tags, cover } = post.data;
+const eyebrow = [
+  formatDate(pubDate),
+  `${readingTime(post.body)} min read`,
+].join(" · ");
+---
+
+<PostLayout title={title} description={description} eyebrow={eyebrow} headings={headings} back={{ href: "/blog/", label: "All posts" }} image={cover?.src}>
+  <Fragment slot="header">
+    <p class="desc">{description}</p>
+    {
+      tags.length > 0 && (
+        <div class="tags">
+          {tags.map((t) => (
+            <a href={url(`/blog/tags/${t}/`)} class="badge badge-accent">
+              #{t}
+            </a>
+          ))}
+        </div>
+      )
+    }
+    {updatedDate && <p class="updated mono">Updated {formatDate(updatedDate)}</p>}
+    {cover && <Image src={cover} alt="" class="cover" widths={[720, 1080, 1440]} sizes="(max-width: 860px) 100vw, 820px" />}
+  </Fragment>
+
+  <Content />
+
+  <nav slot="footer" class="pager" aria-label="More posts">
+    {
+      older ? (
+        <a href={url(`/blog/${older.id}/`)} class="card">
+          <span class="mono k">← Older</span>
+          <span class="t">{older.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      newer && (
+        <a href={url(`/blog/${newer.id}/`)} class="card right">
+          <span class="mono k">Newer →</span>
+          <span class="t">{newer.data.title}</span>
+        </a>
+      )
+    }
+  </nav>
+</PostLayout>
+
+<style>
+  .desc {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tags a:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+  .updated {
+    margin: 0;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .cover {
+    width: 100%;
+    margin-top: 16px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 16px;
+    margin-top: 80px;
+    max-width: 720px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    background: var(--bg-tint);
+    color: var(--ink);
+  }
+  .right {
+    text-align: right;
+  }
+  .k {
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .t {
+    font-weight: 600;
+    line-height: 1.45;
+  }
+</style>
