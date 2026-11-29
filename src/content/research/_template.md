@@ -1,4 +1,5 @@
 ---
+category: research           # research | project
 title: "Project title"
 subtitle: "One-line subtitle"
 summary: "Two or three sentences shown on the carousel card."
@@ -16,4 +17,4 @@ links:
 draft: true
 ---
 
-Detail page body (Markdown). Shown at /research/<file-name>/
+Detail page body (Markdown). Shown at /research/<file-name>/ or /projects/<file-name>/
