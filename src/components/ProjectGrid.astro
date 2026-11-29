@@ -28,7 +28,7 @@ const { projects } = Astro.props;
               <p class="summary">{d.summary}</p>
               {d.stack && <p class="stack mono">{d.stack}</p>}
               <div class="bottom mono">
-                <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+                {d.period ? <span>{d.period}</span> : <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>}
                 <span class="more">View project →</span>
               </div>
             </div>
