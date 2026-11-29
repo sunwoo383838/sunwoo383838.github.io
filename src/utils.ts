@@ -29,11 +29,18 @@ export async function getPosts(): Promise<CollectionEntry<"blog">[]> {
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
-export async function getResearch(): Promise<CollectionEntry<"research">[]> {
+export async function getPortfolio(): Promise<CollectionEntry<"research">[]> {
   const items = await getCollection("research", ({ data }) => import.meta.env.DEV || !data.draft);
   return items.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+export async function getResearch() {
+  return (await getPortfolio()).filter((item) => item.data.category === "research");
+}
+
+export async function getProjects() {
+  return (await getPortfolio()).filter((item) => item.data.category === "project");
+}
 
 export type Illustration = "nodes" | "lock" | "groups" | "rings";
 
