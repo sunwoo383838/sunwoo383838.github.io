@@ -1,0 +1,24 @@
+---
+import ProjectGrid from "./ProjectGrid.astro";
+import { getProjects, url } from "../utils";
+const projects = await getProjects();
+---
+
+<section id="projects" class="projects" aria-labelledby="projects-heading">
+  <div class="container wrap">
+    <div class="head">
+      <h2 id="projects-heading" class="h-section">Projects</h2>
+      <a href={url("/projects/")} class="all">All projects →</a>
+    </div>
+    <ProjectGrid projects={projects} />
+  </div>
+</section>
+
+<style>
+  .projects { padding: 96px 0 104px; background: var(--bg-tint); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+  .wrap { display: flex; flex-direction: column; gap: 40px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .all { color: var(--accent); font-weight: 500; font-size: 15px; }
+  .all:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 640px) { .projects { padding: 64px 0 72px; } .wrap { gap: 28px; } }
+</style>
