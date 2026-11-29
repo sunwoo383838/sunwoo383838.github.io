@@ -34,6 +34,7 @@ const research = defineCollection({
     z.object({
       title: z.string(),
       subtitle: z.string().optional(),
+      category: z.enum(["research", "project"]).default("research"),
       summary: z.string(), // 캐러셀 카드에 보이는 2~3줄 설명
       date: z.coerce.date(), // 최신순 정렬 기준 (가장 최근이 맨 앞 + "Latest" 배지)
       status: z.string(), // 강조 배지 문구 (예: "AAMAS 2027 · Under review")
