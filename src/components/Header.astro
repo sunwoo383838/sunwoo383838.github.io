@@ -4,7 +4,8 @@ import { url } from "../utils";
 import GithubIcon from "./GithubIcon.astro";
 
 const nav = [
-  { label: "Research / Project", href: "/#research" },
+  { label: "Research", href: "/#research" },
+  { label: "Projects", href: "/projects/" },
   { label: "Papers", href: "/#papers" },
   { label: "Blog", href: "/blog/" },
   { label: "About", href: "/#about" },
@@ -108,5 +109,11 @@ const nav = [
       padding: 0;
       justify-content: center;
     }
+  }
+  @media (max-width: 400px) {
+    .site-header { padding-inline: 6px; }
+    .pill { font-size: 12px; padding-left: 5px; }
+    .links a { padding: 10px 5px; }
+    .gh { width: 34px; height: 34px; }
   }
 </style>
