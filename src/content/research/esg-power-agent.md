@@ -1,4 +1,5 @@
 ---
+category: project
 title: "ESG Power Agent"
 subtitle: "Power forecasting, anomaly detection and ESG reporting"
 summary: "TCN-based power demand forecasting (MAPE 2.48%), per-module anomaly detection (ROC-AUC 0.835) and automated ESG reporting with LangGraph agentic RAG. I led the architecture and the RAG backend."
