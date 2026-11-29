@@ -1,4 +1,5 @@
 ---
+category: project
 title: "relab/hotstuff #228"
 subtitle: "Fixing an AggregateQC verification vulnerability"
 summary: "Reported a liveness-attack vulnerability in AggregateQC verification as issue #224, and wrote the fix (PR #228), which was merged upstream."
