@@ -38,7 +38,7 @@ const linkLabel: Record<string, string> = {
 
 <section id="research" class="research">
   <div class="container head reveal">
-    <h2 class="h-section">Research</h2>
+    <h2 class="h-section">Research / Project</h2>
   </div>
 
   {
@@ -48,7 +48,7 @@ const linkLabel: Record<string, string> = {
         data-carousel
         data-interval={SITE.carouselInterval}
         aria-roledescription="carousel"
-        aria-label="Research"
+        aria-label="Research / Project"
       >
         <div class="stage">
           {items.map((item, k) => {
@@ -100,10 +100,10 @@ const linkLabel: Record<string, string> = {
 
           {N > 1 && (
             <>
-              <button type="button" class="arrow prev" data-prev aria-label="Previous research">
+              <button type="button" class="arrow prev" data-prev aria-label="Previous research or project">
                 <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" /></svg>
               </button>
-              <button type="button" class="arrow next" data-next aria-label="Next research">
+              <button type="button" class="arrow next" data-next aria-label="Next research or project">
                 <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
               </button>
             </>
@@ -111,13 +111,13 @@ const linkLabel: Record<string, string> = {
         </div>
 
         {N > 1 && (
-          <div class="progress" role="group" aria-label="Choose research">
+          <div class="progress" role="group" aria-label="Choose research or project">
             {items.map((item, k) => (
               <button
                 type="button"
                 class="seg"
                 data-go={k}
-                aria-label={`Go to research ${k + 1}: ${item.data.title}`}
+                aria-label={`Go to research or project ${k + 1}: ${item.data.title}`}
                 aria-current={k === 0 ? "true" : "false"}
               >
                 <span class="track">
