@@ -7,6 +7,7 @@ Astro로 만든 연구 포트폴리오 + 기술 블로그입니다.
 - 블로그 메인: `/blog/` — 최신 글 대표 카드 + 전체 글 카드 그리드 + 태그 검색
 - 글: `/blog/<글>/` (목차·코드 하이라이트·수식), 태그별 페이지 `/blog/tags/<태그>/`
 - 연구 상세: `/research/<연구>/`
+- 프로젝트: `/projects/` — 전체 프로젝트 카드 그리드 및 `/projects/<프로젝트>/` 상세 페이지
 - RSS: `/rss.xml`, 사이트맵: `/sitemap-index.xml`
 
 ---
@@ -130,12 +131,13 @@ src/content/blog/my-post/figure-1.png
 
 ---
 
-## 4. 연구 카드 추가·수정 (홈 캐러셀)
+## 4. 연구 및 프로젝트 카드 추가·수정
 
 `src/content/research/_template.md`를 복사해 새 파일을 만듭니다.
 
 ```yaml
 ---
+category: research            # research: 홈 캐러셀, project: /projects/ 목록
 title: "Asking Across Group Boundaries"
 subtitle: "Request Mediation and Information Selection in LLM Multi-Agent Systems"
 summary: "카드에 보이는 2~3문장 설명"
@@ -153,7 +155,7 @@ links:                        # 비워 두면 버튼이 숨겨짐
 draft: false
 ---
 
-여기 본문은 /research/<파일이름>/ 상세 페이지에 표시됩니다.
+여기 본문은 category에 따라 /research/<파일이름>/ 또는 /projects/<파일이름>/ 상세 페이지에 표시됩니다.
 ```
 
 - 순서는 `date` 기준 최신순이며, 맨 앞 카드에 "Latest" 배지가 자동으로 붙습니다.
