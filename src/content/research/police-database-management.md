@@ -9,7 +9,7 @@ status: "Outsourced project"
 tag: "Database · Backend"
 stack: "Java · Spring · MySQL · Linux"
 visual: rings
-image: ./police-database-management-assets/storyboard.svg
+image: ./police-database-management-assets/storyboard.png
 ---
 
 **Period:** Jul–Dec 2023  
@@ -23,7 +23,7 @@ The project involved an SSO-integrated web CRUD service for managing CCTV invent
 
 I translated operational requirements into screen-level specifications, including the video record register, date-range search, record editing, and input validation.
 
-![Selected stakeholder questions and clarified requirements, summarized for public disclosure](./police-database-management-assets/requirements.svg)
+![Selected stakeholder questions and clarified requirements, summarized for public disclosure](./police-database-management-assets/requirements.png)
 
 Through direct Q&A with the responsible staff, I clarified ambiguous requirements around date filtering, editing permissions, and validation rules before implementation.
 
@@ -31,7 +31,7 @@ Through direct Q&A with the responsible staff, I clarified ambiguous requirement
 
 My other main responsibility was migrating legacy police database records into a new MySQL schema. The data model covered organizational and user information, CCTV inventory, and privacy-related records.
 
-![High-level logical data model and migration scope, simplified for public disclosure](./police-database-management-assets/data-model.svg)
+![High-level logical data model and migration scope, simplified for public disclosure](./police-database-management-assets/data-model.png)
 
 ## On-site deployment
 
