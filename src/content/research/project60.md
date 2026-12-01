@@ -11,6 +11,7 @@ stack: "C# · Unity · Photon"
 visual: groups
 links:
   code: "https://github.com/sunwoo383838/PROJECT60/tree/master"
+image: ./project60-assets/game.jpg
 ---
 
 **기간:** 2023년 7월 – 12월  
@@ -27,6 +28,9 @@ links:
 네 명의 참여자가 한 팀을 이루어 실제로 대화를 나누고, 서로 전달한 정보를 바탕으로 게임 속 공간에서 미션을 해결하는 방식으로 설계했다. 개인이 화면을 보며 문제를 푸는 것에 그치지 않고, 사회적 상호작용과 공간 인지 활동이 자연스럽게 이루어지도록 하는 것이 목적이었다.
 
 Unity와 C#을 사용해 게임의 핵심 기능을 개발했으며, Photon을 이용해 여러 기기에서 함께 참여할 수 있는 멀티플레이 환경을 구현했다.
+
+![노원치매센터에서 프로그램을 수행하는 어르신들](./project60-assets/activity_photo.jpg)
+
 
 ## 현장 테스트 및 전달
 
