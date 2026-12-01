@@ -1,40 +1,40 @@
 ---
 category: project
-title: "Police Database Management System"
-subtitle: "Korean National Police Agency · Outsourced project"
-summary: "An SSO-integrated web service for managing CCTV inventory and privacy-related records. I worked on requirements analysis, database migration, and on-site Linux deployment."
+title: "경찰청 데이터베이스 관리 시스템"
+subtitle: "경찰청 · 외주 개발 프로젝트"
+summary: "CCTV 현황 및 개인정보 관련 기록을 관리하는 웹 서비스 개발에 참여했다. 요구사항 분석과 데이터베이스 마이그레이션, 현장 서버 구축을 담당했다."
 date: 2023-12-01
-period: "Jul–Dec 2023"
-status: "Outsourced project"
-tag: "Database · Backend"
+period: "2023년 7월 – 12월"
+status: "외주 개발"
+tag: "데이터베이스 · 백엔드"
 stack: "Java · Spring · MySQL · Linux"
 visual: rings
 image: ./police-database-management-assets/storyboard.png
 ---
 
-**Period:** Jul–Dec 2023  
-**My role:** Requirements analysis · Database migration · On-site deployment
+**기간:** 2023년 7월 – 12월  
+**담당 역할:** 요구사항 분석 · 데이터베이스 마이그레이션 · 현장 배포
 
-The project involved an SSO-integrated web CRUD service for managing CCTV inventory, personal information records, and video information records for the Korean National Police Agency.
+경찰청의 CCTV 현황과 개인정보 및 영상정보 관련 기록을 관리하는 웹 서비스 개발에 참여했다. 통합 로그인(SSO)과 연동되며, 각종 관리대장의 조회, 등록, 수정 및 삭제 기능을 제공하는 시스템이다.
 
-*The cover is a public reconstruction of the original storyboard, not a screenshot of the deployed system.*
+*대표 이미지는 보안상의 이유로 기존 스토리보드를 공개 가능한 형태로 재구성한 자료다.*
 
-## Storyboard & requirements
+## 스토리보드 및 요구사항 분석
 
-I translated operational requirements into screen-level specifications, including the video record register, date-range search, record editing, and input validation.
+실무 담당자의 요구사항을 바탕으로 영상정보 관리대장, 기간별 조회, 기록 수정 및 입력값 검증 등 화면별 기능을 구체화했다.
 
-![Selected stakeholder questions and clarified requirements, summarized for public disclosure](./police-database-management-assets/requirements.png)
+![실무 담당자 질의응답 및 요구사항 정리](./police-database-management-assets/requirements.png)
 
-Through direct Q&A with the responsible staff, I clarified ambiguous requirements around date filtering, editing permissions, and validation rules before implementation.
+담당자와 직접 질의응답을 진행하며 날짜 검색 기준, 수정 권한, 입력값 검증 등 모호한 요구사항을 구현 전에 정리했다.
 
-## Database design & migration
+## 데이터베이스 설계 및 마이그레이션
 
-My other main responsibility was migrating legacy police database records into a new MySQL schema. The data model covered organizational and user information, CCTV inventory, and privacy-related records.
+기존 경찰청 데이터베이스의 데이터를 새로운 MySQL 스키마로 이전하는 작업을 담당했다. 조직 및 사용자 정보, CCTV 현황, 개인정보 관련 기록을 포함하는 데이터 구조를 파악하고 마이그레이션을 진행했다.
 
-![High-level logical data model and migration scope, simplified for public disclosure](./police-database-management-assets/data-model.png)
+![데이터베이스 논리 구조 및 마이그레이션 범위](./police-database-management-assets/data-model.png)
 
-## On-site deployment
+## 현장 서버 구축
 
-Due to security restrictions, I visited the police agency in person to install the database and bring up the server. Troubleshooting various Linux issues during this process gave me valuable hands-on experience with real deployment environments, beyond application development.
+보안상의 이유로 원격 작업이 제한되어 경찰청에 직접 방문해 데이터베이스를 설치하고 서버를 구동했다. 이 과정에서 발생한 여러 Linux 환경 문제를 해결하면서 애플리케이션 개발뿐 아니라 실제 운영 환경에서의 배포 경험을 쌓을 수 있었다.
 
-*Original internal documents, database details, and identifying information are omitted from this public portfolio.*
+*내부 문서 원본과 세부 데이터베이스 구조, 식별 가능한 정보는 공개하지 않는다.*
