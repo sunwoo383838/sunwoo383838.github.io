@@ -41,4 +41,3 @@ Helm을 이용해 관측 시스템을 배포했다. Promtail과 Loki로 로그�
 
 Vue, Ionic, Capacitor를 이용해 Android와 iOS에서 사용할 수 있는 하이브리드 앱을 개발했다. 운영 도메인과 인증기관에서 발급받은 TLS 인증서를 적용하고, Google Play와 App Store에 앱을 출시했다.
 
-*상단 아키텍처는 주요 기술 구성을 나타낸 개념도다. 실제 노드 수와 Pod 배치는 예시이며, 저장소에서 확인되는 GitHub Actions 자동 배포는 Docker Compose 기반이다. Kubernetes 애플리케이션 배포는 Kustomize, 관측 시스템 배포는 Helm으로 별도 구성되어 있다.*
