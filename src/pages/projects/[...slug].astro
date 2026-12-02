@@ -32,7 +32,7 @@ const links = Object.entries(d.links).filter(([, v]) => !!v) as [string, string]
         </div>
       )
     }
-    <div class="visual">
+    <div class:list={["visual", { "has-image": !!d.image }]}>
       <div class="dots" style="position: absolute; inset: 0" aria-hidden="true"></div>
       {d.image ? <Image src={d.image} alt="" widths={[720, 1080]} sizes="(max-width: 860px) 100vw, 820px" /> : <ResearchVisual kind={d.visual} />}
     </div>
@@ -73,10 +73,17 @@ const links = Object.entries(d.links).filter(([, v]) => !!v) as [string, string]
   .visual :global(svg) {
     max-width: 520px;
   }
-  .visual :global(img) {
+  /* Project diagrams must remain fully visible at every viewport width. */
+  .visual.has-image {
+    height: auto;
+    background: #fff;
+  }
+  .visual.has-image :global(img) {
     position: relative;
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    min-width: 0;
+    object-fit: contain;
   }
 </style>
