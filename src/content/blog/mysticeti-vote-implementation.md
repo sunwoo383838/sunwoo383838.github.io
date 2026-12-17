@@ -185,6 +185,14 @@ Core Thread Utilization은 해당 작업 구간을 측정한 누적 시간에 �
 
 ### Commit Queue와 Block Queue는 같은 것이 아닙니다
 
+![FPC Block Processor Utilization과 FPC Block Queue의 실제 Grafana 캡처](/images/mysticeti-vote/fpc-saturation-capture.svg)
+
+*2025년 11월 30일 당시의 실험 캡처. 노드 주소가 포함된 범례를 제외하고 크기를 조정했습니다.*
+
+![Tx Commit p50이 계단 형태로 증가하는 실제 Grafana 캡처](/images/mysticeti-vote/commit-latency-capture.svg)
+
+*2025년 12월 1일 당시의 별도 실험 캡처. 위 그래프와 동일한 실행으로 간주하지 않습니다.*
+
 ![남아 있는 Prometheus/Grafana 캡처에서 읽은 관측값 요약](/images/mysticeti-vote/benchmark-observations.svg)
 
 당시 FPC 처리 경로에서 블록 처리와 커밋 요청을 구분하여 관측한 실험도 있습니다.
